@@ -1,0 +1,32 @@
+# Build artifacts
+work/
+tmp1/
+tmp2/
+tmp3/
+bin/
+
+# IPSWs
+*.ipsw
+*.dmg
+*.im4p
+*.img4
+
+# Logs
+logs/
+*.log
+
+# Working directory (auto-generated)
+compatibility-16.6.1/
+
+# Device-specific files
+devices/
+boot-iPhone8,4-*.command
+
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.pyc
+._*

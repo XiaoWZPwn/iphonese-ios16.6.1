@@ -1,104 +1,131 @@
-# iphonese-ios16
-iOS 16, on a 4-inch iPhone!
+# iphonese-ios16.6.1
+iOS 16.6.1, on a 4-inch iPhone!
 
 And no, this is not for iPhone 5S.
 
-This creates a custom iOS 16 restore IPSW for iPhone SE 1st generation for tether upgrading unofficially.
+This creates a custom iOS 16.6.1 restore IPSW for iPhone SE 1st generation for tether upgrading unofficially.
 
 # Requirements
 
-A Mac/Hackintosh on a modern macOS version (preferably, macOS 14 and up).
+A Mac/Hackintosh on a modern macOS version (preferably, macOS 12 and up).
 
-At least 40-50GB of free space.
+At least 30-40GB of free space.
 
 `python3` (used by the audio driver port, the one shipped with macOS / Xcode Command Line Tools is fine).
 
-Common sense
+Common sense.
+
+**Note**: The `compatibility-16.6.1` working directory will be automatically created when you run the scripts.
 
 # IPSWs needed
 
 [iPhone SE 15.8.8 IPSW](https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77321/C113B49D-5014-4DEA-9C43-9AA3D772355B/iPhone_4.0_64bit_15.8.8_19H422_Restore.ipsw)
 
-## iOS 16.1
+[iPhone 8 16.6.1 IPSW](https://updates.cdn-apple.com/2024FallFCS/fullrestores/062-25401/5BD07275-EB3D-4E4B-8D8F-B7F7D1A4C5EA/iPhone_4.7_P3_16.6.1_20G81_Restore.ipsw)
 
-[iPhone 8 16.1 IPSW](https://updates.cdn-apple.com/2022FallFCS/fullrestores/012-93302/55AD63F9-AC84-4990-8CD8-4025CE5454DE/iPhone_4.7_P3_16.1_20B82_Restore.ipsw)
-
-[iPad 5 16.1 IPSW](https://updates.cdn-apple.com/2022FallFCS/fullrestores/012-93170/0E98AA01-052C-470B-9A14-7D610C1A97C6/iPad_64bit_TouchID_ASTC_16.1_20B82_Restore.ipsw)
-
-## iOS 16.2
-
-[iPhone 8 16.2 IPSW](https://updates.cdn-apple.com/2022FallFCS/fullrestores/032-13972/5EFD89AE-7C97-4708-95D4-3E24BEE08024/iPhone_4.7_P3_16.2_20C65_Restore.ipsw)
-
-[iPad 5 16.2 IPSW](https://updates.cdn-apple.com/2022FallFCS/fullrestores/032-14002/C873A37F-C971-4460-94F2-33F2F7FDF39F/iPad_64bit_TouchID_ASTC_16.2_20C65_Restore.ipsw)
-
-## iOS 16.3
-
-[iPhone 8 16.3 IPSW](https://updates.cdn-apple.com/2023WinterFCS/fullrestores/032-36262/2C10DC57-1287-4AC5-888F-D4A3D3FE21F0/iPhone_4.7_P3_16.3_20D47_Restore.ipsw)
-
-[iPad 5 16.3 IPSW](https://updates.cdn-apple.com/2023WinterFCS/fullrestores/032-35931/D81C1CE6-B15E-4DC7-8687-F44833F4731F/iPad_64bit_TouchID_ASTC_16.3_20D47_Restore.ipsw)
-
-## iOS 16.4
-
-[iPhone 8 16.4 IPSW](https://updates.cdn-apple.com/2023SpringFCS/fullrestores/032-67540/D9CF38D3-6AD5-48E2-9483-68E07376FF54/iPhone_4.7_P3_16.4_20E247_Restore.ipsw)
-
-[iPad 5 16.4 IPSW](https://updates.cdn-apple.com/2023WinterSeed/fullrestores/032-66085/99FA6CBE-2B96-4A78-B677-9B11D4C0E09C/iPad_64bit_TouchID_ASTC_16.4_20E246_Restore.ipsw)
-
-## iOS 16.5
-
-[iPhone 8 16.5 IPSW](https://updates.cdn-apple.com/2023SpringFCS/fullrestores/032-85662/3AF4C04F-D804-4EC7-8289-7DBD52EB3B9E/iPhone_4.7_P3_16.5_20F66_Restore.ipsw)
-
-[iPad 5 16.5 IPSW](https://updates.cdn-apple.com/2023SpringFCS/fullrestores/032-85178/78BCB6E3-2808-4BB6-A86C-2EFB9A4826F0/iPad_64bit_TouchID_ASTC_16.5_20F66_Restore.ipsw)
-
-## iOS 16.6
-
-[iPhone 8 16.6 IPSW](https://updates.cdn-apple.com/2023SummerFCS/fullrestores/042-17993/4DBF8FAB-FDDB-4055-8F2E-D1C9245F38C7/iPhone_4.7_P3_16.6_20G75_Restore.ipsw)
-
-[iPad 5 16.6 IPSW](https://updates.cdn-apple.com/2023SummerFCS/fullrestores/042-17999/66C3164F-AFDE-493B-B51B-6F31DEB70297/iPad_64bit_TouchID_ASTC_16.6_20G75_Restore.ipsw)
+[iPad 5 16.6.1 IPSW](https://updates.cdn-apple.com/2024FallFCS/fullrestores/062-25347/42D86C74-DC48-4D1B-8F6E-E0BEEB52C32E/iPad_64bit_TouchID_ASTC_16.6.1_20G81_Restore.ipsw)
 
 Place these inside the downloaded repo.
 
 # Usage
 
-Assuming all IPSWs are present, here is the usage!
+## Quick Start
 
-`chmod +x build-ipsw.sh`
+Simply double-click `Start.command` and follow the menu:
 
-`./build-ipsw.sh`
+1. Build custom IPSW
+2. Flash device (generates boot scripts)
+3. Boot device (normal)
+4. Boot device (rootless jailbreak)
+5. Boot device (rootful jailbreak)
 
-When it gets to this prompt:
+## Manual Usage
 
+Assuming all IPSWs are present:
+
+```bash
+# Build custom IPSW
+./tools/build.sh
+
+# Flash to device (WARNING: Erases all data!)
+./tools/flash.sh
+
+# After flashing, device-specific boot scripts will be generated:
+# - boot-iPhone8,4-<ECID>.command         (normal boot)
+# - boot-iPhone8,4-<ECID>-rootless.command (rootless jailbreak)
+# - boot-iPhone8,4-<ECID>-rootful.command  (rootful jailbreak)
 ```
-Which iOS version would you like to make custom IPSW for?
-1. iOS 16.1
-2. iOS 16.2
-3. iOS 16.3
-4. iOS 16.4
-5. iOS 16.5
-6. iOS 16.6
-Please input an option (1-6):
-```
 
-Input the option for the specific 16.x version you've downloaded.
+# Jailbreak Modes
+
+## Rootless (Recommended)
+- Tweaks installed in `/var/jb/`
+- System partition stays read-only
+- Safer and more stable
+- Compatible with modern tweaks
+
+## Rootful
+- Tweaks installed in `/`
+- System partition writable
+- Higher privileges, higher risk
+- Better compatibility with old tweaks
 
 # What works
 
-- Baseband (cellular functionality is NOT fully tested, as my SE 1 is carrier locked to AT&T)
-- Camera (thanks to [awazustamin](https://github.com/awazustamin) for [the PR!](https://github.com/pwnerblu/iphonese-ios16/pull/4))
-- Wallpaper (thanks to [awazustamin](https://github.com/awazustamin) for [the PR!](https://github.com/pwnerblu/iphonese-ios16/pull/2))
-- Jailbreaking (must use palera1n, Dopamine does not work and causes a kernel panic when exploiting the kernel)
+- Baseband (cellular functionality NOT fully tested)
+- Camera (thanks to [awazustamin](https://github.com/awazustamin))
+- Wallpaper (Pride wallpaper GPU fix)
+- Jailbreaking (palera1n rootless/rootful)
 - Flashlight
 - Bluetooth
 - Device audio (speaker)
 - Wi-Fi
-- Apple services
+- Apple services (App Store, iCloud, FaceTime)
 - SEP
 - Touch ID
 
 # What does not work
 
-- Microphone
-- Other things I have not tested. They may have issues.
+- Health App (missing runtime frameworks)
+- Watch App (missing runtime frameworks)  
+- Astronomy Wallpapers (extension fails to launch)
 
-This is an incomplete project, and still has issues. Do not try this on a main device. Proof Of Concept.
+These cannot be fixed due to missing runtime bindings from the shared cache.
 
-After `iPhone_4.0_64bit_16.1_20B82_Restore.ipsw` is created, tether restore this with [turdus merula](https://sep.lol).
+# After Flashing
+
+After successfully flashing, the tool generates device-specific boot scripts. Use them every time you reboot:
+
+```bash
+# For normal boot (no jailbreak)
+./boot-iPhone8,4-<your-ECID>.command
+
+# For rootless jailbreak (recommended)
+./boot-iPhone8,4-<your-ECID>-rootless.command
+
+# For rootful jailbreak (advanced users)
+./boot-iPhone8,4-<your-ECID>-rootful.command
+```
+
+**First time jailbreaking:** After boot, open palera1n Loader on device and install Sileo.
+
+# Important Notes
+
+- This is a **tethered** setup. You need a computer to boot after every reboot.
+- **Backup your data** before flashing. The restore process erases everything.
+- This is experimental. Do not use on your main device.
+- Health, Watch, and Astronomy wallpapers will not work (technical limitation).
+
+# Credits
+
+- [pwnerblu](https://github.com/pwnerblu) - Original project creator
+- [awazustamin](https://github.com/awazustamin) - Camera and wallpaper fixes
+- [palera1n team](https://palera.in) - Jailbreak tool
+- [turdus merula team](https://sep.lol) - Tethered boot tool
+
+# Links
+
+- Original project: https://github.com/pwnerblu/iphonese-ios16
+- turdus merula: https://sep.lol
+- palera1n: https://palera.in
+- iOS firmware: https://ipsw.me

@@ -431,11 +431,13 @@ static void photo_proxy(Image im,const char *input){
  static const unsigned char proxy_cf[]={0x08,0xcb,0xf2,0xe1,1,4,0,0,0xc8,7,0,0,0,0,0,0,
   0x4d,0x03,0x1a,0xa0,1,4,0,0,10,0,0,0,0,0,0,0};
  static const unsigned char png_cf_16_2[]={0x40,0x50,0x3f,0xe2,0x01,0x04,0x00,0x00,0xc8,0x07,0x00,0x00,0x00,0x00,0x00,0x00,0xa9,0xac,0x21,0xa0,0x01,0x04,0x00,0x00,0x0a,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
- static const unsigned char proxy_cf_16_2[]={0x40,0x50,0x3f,0xe2,0x01,0x04,0x00,0x00,0xc8,0x07,0x00,0x00,0x00,0x00,0x00,0x00,0x1d,0x71,0x35,0xa0,0x01,0x04,0x00,0x00,0x0a,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
+  static const unsigned char proxy_cf_16_2[]={0x40,0x50,0x3f,0xe2,0x01,0x04,0x00,0x00,0xc8,0x07,0x00,0x00,0x00,0x00,0x00,0x00,0x1d,0x71,0x35,0xa0,0x01,0x04,0x00,0x00,0x0a,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
+  static const unsigned char png_cf_16_6_1[]={0x00,0xa1,0xb7,0xe1,1,4,0,0,0xc8,7,0,0,0,0,0,0,0xe0,0x91,0xcd,0xa0,1,4,0,0,10,0,0,0,0,0,0,0};
+  static const unsigned char proxy_cf_16_6_1[]={0x00,0xa1,0xb7,0xe1,1,4,0,0,0xc8,7,0,0,0,0,0,0,0xf9,0xca,0xe1,0xa0,1,4,0,0,10,0,0,0,0,0,0,0};
  unsigned char a[32],c[32];
  if(fseek(f,current?0x20284a0:newer?0x202c738:newest?0x2024a50:latest?0x2324340:modern?0x2312720:0x22f85d0,SEEK_SET)||fread(a,1,sizeof a,f)!=sizeof a||
     fseek(f,current?0x205ea98:newer?0x2062d58:newest?0x205aeb8:latest?0x235b420:modern?0x2349800:0x232f6b0,SEEK_SET)||fread(c,1,sizeof c,f)!=sizeof c||fclose(f)||
-    memcmp(a,current?png_cf_16_6:newer?png_cf_16_5:newest?png_cf_16_4:latest?png_cf_16_3:modern?png_cf_16_2:png_cf,sizeof a)||memcmp(c,current?proxy_cf_16_6:newer?proxy_cf_16_5:newest?proxy_cf_16_4:latest?proxy_cf_16_3:modern?proxy_cf_16_2:proxy_cf,sizeof c))
+    memcmp(a,cache_16_6_1_09()?png_cf_16_6_1:current?png_cf_16_6:newer?png_cf_16_5:newest?png_cf_16_4:latest?png_cf_16_3:modern?png_cf_16_2:png_cf,sizeof a)||memcmp(c,cache_16_6_1_09()?proxy_cf_16_6_1:current?proxy_cf_16_6:newer?proxy_cf_16_5:newest?proxy_cf_16_4:latest?proxy_cf_16_3:modern?proxy_cf_16_2:proxy_cf,sizeof c))
   die("PhotosFormats data subcache anchors differ");
 
  /* Load public.png directly and preserve the writer's ownership calls. */
@@ -646,7 +648,11 @@ static void photo_layers(Image im){
 static void nano(Image im){
  const Word *sig=cache_16_6(9)?nano_sig_16_6:cache_16_5(9)?nano_sig_16_5:cache_16_4(9)?nano_sig_16_4:cache_16_3(9)?nano_sig_16_3:cache_16_2(9)?nano_sig_16_2:nano_sig;
  size_t found=0,hits=0;for(size_t p=im.code;p+N(nano_sig)*4<=im.code+im.code_size;p+=4){size_t j=0;
-  for(;j<N(nano_sig);j++){if(j==10&&u32(p+j*4)==0x52800000u)continue;if((u32(p+j*4)&sig[j].m)!=sig[j].v)break;}
+   for(;j<N(nano_sig);j++){if(j==10&&u32(p+j*4)==0x52800000u)continue;
+    /* 20G81 moves this byte flag from +0x978 to +0x9f8. Keep the
+     * entire surrounding signature and the exact store instruction checked. */
+    if(j==12&&cache_16_6_1_09()){if(u32(p+j*4)!=0x3927e100u)break;continue;}
+    if((u32(p+j*4)&sig[j].m)!=sig[j].v)break;}
   if(j==N(nano_sig)){found=p;hits++;}}
  if(hits!=1)die("missing/ambiguous NanoRegistry capability check");
  if(u32(found+40)==0x52800000u){printf("NanoRegistry: existing watch-companion patch preserved\n");return;}
@@ -783,9 +789,15 @@ static void emit_cdhashes(const char *path){
  }
  if(fclose(hf))die("close -H output failed");
 }
+#include "ui-repair-16.6.1.h"
+#include "preview-repair-16.6.1.h"
 int main(int argc,char **argv){
- const char *input=NULL,*output=NULL,*hashout=NULL;
- for(int i=1;i<argc;i++){
+  const char *input=NULL,*output=NULL,*hashout=NULL;
+  int ui_repair=0;
+  int preview_repair=0;
+  for(int i=1;i<argc;i++){
+   if(!strcmp(argv[i],"--preview-repair-16.6.1")){preview_repair=1;continue;}
+   if(!strcmp(argv[i],"--ui-repair-16.6.1")){ui_repair=1;continue;}
   if(!strcmp(argv[i],"-H")&&i+1<argc){hashout=argv[++i];continue;}
   if(!input){input=argv[i];continue;}
   if(!output){output=argv[i];continue;}
@@ -804,7 +816,10 @@ int main(int argc,char **argv){
  if(find_image("/System/Library/PrivateFrameworks/AVFCapture.framework/AVFCapture",&im)){camera(im);targets++;}
  if(find_image("/System/Library/PrivateFrameworks/Sleep.framework/Sleep",&im)){sleep_patch(im);targets++;}
  if(find_image("/usr/lib/libTelephonyUtilDynamic.dylib",&im)){radio(im);targets++;}
- if(find_image("/usr/lib/libBasebandCapabilities.dylib",&im)){rfs_location(im,input);targets++;}
+  if(find_image("/usr/lib/libBasebandCapabilities.dylib",&im)){rfs_location(im,input);targets++;}
+  if(ui_repair&&find_image("/System/Library/PrivateFrameworks/CameraUI.framework/CameraUI",&im)){camera_window_portrait(im);targets++;}
+  if(ui_repair&&find_image("/System/Library/PrivateFrameworks/PridePoster.framework/PridePoster",&im)){pride_a9_dispatch(im,input);targets++;}
+  if(preview_repair&&find_image("/System/Library/PrivateFrameworks/PosterBoard.framework/PosterBoard",&im)){preview_switcher_headers(im);targets++;}
  if(!targets||!ne)die("no supported target images in this cache/subcache; no output");
  for(size_t i=0;i<ne;i++){for(size_t j=0;j<nd;j++)if(edits[i].at>dirs[j].limit||4>dirs[j].limit-edits[i].at)die("patch outside signed code range");put32(edits[i].at,edits[i].word);}
  signature(1);if(hashout)emit_cdhashes(hashout);save(output);free(b);printf("Wrote %s (%zu bytes, %u target(s), %zu instruction writes); SHA256 code-page hashes refreshed. Hardware testing pending.\n",output,length,targets,ne);return 0;
