@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""audioport - reclaim two unused iPad audio drivers in the iPad 5 iOS 16.1–16.6
+"""audioport - reclaim two unused iPad audio drivers in the iPad 5 iOS 16.6.1
 kernel for the iPhone SE (N69) codec (AppleCS42L71Audio) and amp
 (AppleCS35L19Amp) drivers transplanted from the SE's iOS 15.8.8 kernel.
 
 Usage:
     python3 patchsrc/audioport.py <dst_kernel_after_kextport> <se15_kernel> \
-        <output> [--profiles audioport-profiles.json.gz] [--only cs42l71]
+        <output> [--profiles audioport-profiles-16.6.1.json.gz] [--only cs42l71]
 
 stdlib-only; runs with macOS /usr/bin/python3 (3.9+).
 Engine derived from SevenUP (iOS 16.1 port for iPhone 7), BSD-3-Clause;
@@ -796,7 +796,7 @@ def mic_prepare(d, k, plan_data):
         edit(const_extra, blob, 'Native285-mic_slot Mikey table outside unchanged original tables')
         newfix.extend([const_extra, const_extra + 8]); newfix.extend(range(moved_vt, moved_vt + len(values) * 8, 8))
         assert const_extra + len(blob) <= os['__DATA_CONST']['addr'] + os['__DATA_CONST']['size']
-        # Preserve the original legacy decoder, including cases removed in16.
+        # Preserve the original legacy decoder, including cases removed in 16.
         start = int(decoder['va'], 16); size = decoder['size']; raw = bytearray(d.read(start, size)); words = list(struct.unpack('<%dI' % (size // 4), raw))
         strings = {}; pool = bytearray(); targets = set()
         for i, w in enumerate(words):
@@ -1053,15 +1053,12 @@ def main(argv):
         return 2
     dst, donor, output = Path(argv[1]), Path(argv[2]), Path(argv[3])
     target_uuid = image_uuid(KC(dst), None).hex()
-    profile_names = {
-        '470fe7dd410636988e491f9e63ff11e9': 'audioport-profiles-16.2.json.gz',
-        'e1b9c1dc4eb93aed923aa6e1ce561a18': 'audioport-profiles-16.3.json.gz',
-        '6ffa900eae883ae3bde17ebb9f76613c': 'audioport-profiles-16.4.json.gz',
-        'dae3221f92ef3c56a33a9231676ba15b': 'audioport-profiles-16.5.json.gz',
-        '19f08499d2253657a47ac76c45acb0aa': 'audioport-profiles-16.6.json.gz',
-    }
+    # Only the iOS 16.6.1 (20G81) kernel is supported. Its kernel UUID and
+    # target SHA-256 are identical to the profiled 16.6 (20G75) ipad6f kernel.
+    require(target_uuid == '19f08499d2253657a47ac76c45acb0aa',
+            'Target kernel UUID does not match the reviewed iOS 16.6.1 (20G81) kernel')
     profiles = Path(argv[argv.index('--profiles') + 1]) if '--profiles' in argv \
-        else HERE / profile_names.get(target_uuid, 'audioport-profiles.json.gz')
+        else HERE / 'audioport-profiles-16.6.1.json.gz'
     with gzip.open(profiles, 'rb') as f:
         plans = json.loads(f.read())
     profiled_uuid = plans['cs42l71']['source_kernels'].get('target_uuid')

@@ -22,6 +22,9 @@ compatibility-16.6.1/
 devices/
 boot-iPhone8,4-*.command
 
+# Agent workspace
+.workbuddy/
+
 # macOS
 .DS_Store
 ._*
@@ -29,4 +32,3 @@ boot-iPhone8,4-*.command
 # Python
 __pycache__/
 *.pyc
-._*

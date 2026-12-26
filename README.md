@@ -21,6 +21,8 @@ Common sense.
 
 [iPhone SE 15.8.8 IPSW](https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77321/C113B49D-5014-4DEA-9C43-9AA3D772355B/iPhone_4.0_64bit_15.8.8_19H422_Restore.ipsw)
 
+## iOS 16.6.1
+
 [iPhone 8 16.6.1 IPSW](https://updates.cdn-apple.com/2024FallFCS/fullrestores/062-25401/5BD07275-EB3D-4E4B-8D8F-B7F7D1A4C5EA/iPhone_4.7_P3_16.6.1_20G81_Restore.ipsw)
 
 [iPad 5 16.6.1 IPSW](https://updates.cdn-apple.com/2024FallFCS/fullrestores/062-25347/42D86C74-DC48-4D1B-8F6E-E0BEEB52C32E/iPad_64bit_TouchID_ASTC_16.6.1_20G81_Restore.ipsw)

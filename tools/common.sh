@@ -3,7 +3,7 @@
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 WORKSPACE="$SCRIPT_DIR/compatibility-16.6.1/workspace"
 IMAGE="$SCRIPT_DIR/compatibility-16.6.1/SE1661Work.sparsebundle"
-if ! /sbin/mount | /usr/bin/grep -Fq " on $WORKSPACE ("; then
+if [[ "$(/sbin/mount)" != *" on $WORKSPACE ("* ]]; then
     [[ -d "$IMAGE" ]] || { printf 'Missing workspace image: %s\n' "$IMAGE" >&2; exit 1; }
     hdiutil attach -nobrowse -mountpoint "$WORKSPACE" "$IMAGE"
 fi
